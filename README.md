@@ -2,7 +2,7 @@
 
 用 QGIS 将 CAD 图纸制作成监测布点图。按图层拆分 DXF 后，可用 Excel 回填测点属性，在地图上调整线和区块的样式，再逐层导出 JSON 文件，供支持 GIS 的外部 Web 平台导入。
 
-[图文制作说明](制作说明.md) · [QGIS 官方插件页](https://plugins.qgis.org/plugins/cad_to_gis_layout_maps/) · [问题反馈](https://github.com/rfhjjq/cad-to-gis-layout-maps/issues)
+[使用手册（含截图）](使用手册.md) · [QGIS 官方插件页](https://plugins.qgis.org/plugins/cad_to_gis_layout_maps/) · [问题反馈](https://github.com/rfhjjq/cad-to-gis-layout-maps/issues)
 
 ## 安装与打开
 
@@ -40,7 +40,7 @@
 - **环号与位置**　Excel 中将 `RingNumber` 列设为文本，保留 `0018` 等前导零。上、下行都有 `0018` 时，用 `Location` 区分。若同一环号和位置对应不同坐标，04 会暂停导出并指出冲突要素。
 - **线面同名**　同一模块同时有线和面时，线文件名会加上 `Outline`。例如车站面导出为 `Station.json`，车站线导出为 `StationOutline.json`。
 
-字段对照表、Excel 回填示例、工具截图和平台预览步骤见[《制作说明》](制作说明.md)。
+字段对照表、Excel 回填示例、工具截图和平台预览步骤见[《使用手册》](使用手册.md)。
 
 ## 从源码打包
 
