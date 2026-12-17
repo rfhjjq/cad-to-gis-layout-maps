@@ -1,6 +1,6 @@
 # CAD 转 GIS 布点图 · CAD to GIS Layout Maps
 
-在 QGIS 中把 CAD 图纸做成云图平台的监测布点图。插件按 CAD 图层拆分 DXF，用 Excel 回填测点属性，在地图上调整线和区块的样式，最后为每个图层导出一个 JSON 文件。
+用 QGIS 将 CAD 图纸制作成监测布点图。按图层拆分 DXF 后，可用 Excel 回填测点属性，在地图上调整线和区块的样式，再逐层导出 JSON 文件，供支持 GIS 的外部 Web 平台导入。
 
 [图文制作说明](制作说明.md) · [QGIS 官方插件页](https://plugins.qgis.org/plugins/cad_to_gis_layout_maps/) · [问题反馈](https://github.com/rfhjjq/cad-to-gis-layout-maps/issues)
 
@@ -20,7 +20,7 @@
 
 </details>
 
-## 从 DXF 到平台布点图
+## 从 DXF 到监测布点图
 
 新图从 01 开始。已有工作图层时，按需使用 02 或 03。属性和样式都已确认的图层可直接用 04 导出。
 
@@ -31,7 +31,7 @@
 | 03 图层要素样式配置 | 点击编号在地图上定位要素，逐条设置颜色、备注，有相应字段时可调整线宽和面填充不透明度。 | 在地图上预览样式，确认后保存图层编辑。 |
 | 04 成果导出为 JSON | 勾选要上传的图层，指定输出文件夹，点击「导出 JSON」。 | 点击「打开成果目录」，即可查看各图层的 `.json` 文件。 |
 
-**哪些文件要上传？** 以环号点、轨道线和基坑面为例，保留 01 生成的 `.geojson` 供后续编辑，将 04 导出的 `RingNumber.json`、`Rail.json` 和 `Pit.json` 上传到云图平台「布点图」页。上传后抽查点位和施工范围。
+**哪些文件要上传？** 以环号点、轨道线和基坑面为例，保留 01 生成的 `.geojson` 供后续编辑，将 04 导出的 `RingNumber.json`、`Rail.json` 和 `Pit.json` 上传到目标平台。导入前先核对平台支持的文件格式、字段和坐标系，导入后抽查点位和施工范围。
 
 ## 导出前核对
 
@@ -62,6 +62,6 @@ python3 packaging/build_plugin.py
 
 ## English summary
 
-**CAD to GIS Layout Maps** provides four QGIS processing tools for the Yuntu platform. Split DXF drawings into editable GeoJSON layers, fill attributes from Excel, style individual features, and export one JSON file per layer.
+**CAD to GIS Layout Maps** provides four QGIS processing tools for preparing monitoring layout maps. Split DXF drawings into editable GeoJSON layers, fill attributes from Excel, style individual features, and export one JSON file per layer for import into external web platforms that support GIS.
 
 In QGIS 4.4.x, open **Plugins → Manage and Install Plugins**, search for `CAD to GIS Layout Maps`, and install the compatible release. The four tools appear under **Processing Toolbox → CAD 转 GIS 布点图**.
