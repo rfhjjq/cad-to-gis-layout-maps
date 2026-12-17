@@ -7,12 +7,12 @@ version=1.0.24
 qgisMinimumVersion=4.4.0
 qgisMaximumVersion=4.4.99
 author=moyang
-email=rzmjry@gmail.com
+email=rfhjjq@gmail.com
 homepage=https://github.com/rfhjjq/cad-to-gis-layout-maps#readme
 repository=https://github.com/rfhjjq/cad-to-gis-layout-maps
 tracker=https://github.com/rfhjjq/cad-to-gis-layout-maps/issues
 license=GPL-2.0-or-later
-changelog=1.0.24 - Update the plugin homepage, source repository, and issue tracker after moving to the rfhjjq GitHub account.
+changelog=1.0.24 - Update the plugin homepage, source repository, issue tracker, and maintainer email after moving to the rfhjjq GitHub account.
     1.0.23 - Support in-place editing and numeric JSON export for empty style fields, fix opacity precision, preserve custom Outline layer names, and improve DXF encoding and attribute validation.
     1.0.22 - Use Outline only for lines with a matching polygon module, and open the Excel folder from the export message.
     1.0.21 - Use singular business layer names and export lines and polygons of the same module together.

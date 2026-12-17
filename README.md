@@ -1,50 +1,67 @@
-# CAD 转 GIS 布点图
+# CAD 转 GIS 布点图 · CAD to GIS Layout Maps
 
-这套 QGIS 插件面向准备和维护监测布点图的人员。它把 DXF 中的环号点、轨道线、基坑范围等拆成可编辑的 GIS 图层，再用 Excel 补齐测点属性、在地图上调整样式，最后按图层导出平台需要的 JSON 文件。
+在 QGIS 中把 CAD 图纸做成云图平台的监测布点图。插件按 CAD 图层拆分 DXF，用 Excel 回填测点属性，在地图上调整线和区块的样式，最后为每个图层导出一个 JSON 文件。
 
-| 准备什么 | 在 QGIS 中得到什么 | 上传什么 |
-| --- | --- | --- |
-| 按业务分层、清理过的 DXF，以及需回填的 Excel 测点清单 | 可编辑的 `.geojson` 工作图层，可供后续核对和修改 | 云图平台「布点图」使用的 `.json` 文件，每个图层一个 |
+[图文制作说明](制作说明.md) · [QGIS 官方插件页](https://plugins.qgis.org/plugins/cad_to_gis_layout_maps/) · [问题反馈](https://github.com/rfhjjq/cad-to-gis-layout-maps/issues)
 
-例如，一张图里有上、下行环号点、轨道线和基坑范围。拆层后给环号点填上环号及位置，为轨道线和基坑配置样式，最后导出 `RingNumber.json`、`Rail.json` 和 `Pit.json`。平台可按**环号和位置**把测点关联到图上，上、下行的同号点也能区分。
+## 安装与打开
 
-## 安装和打开
+本仓库的 **1.0.24** 适用于 **QGIS 4.4.x**。
 
-本仓库源码打包的版本适用于 **QGIS 4.4.x**。在 QGIS 中打开「插件 → 管理并安装插件」，搜索 `CAD to GIS Layout Maps`，即可安装插件管理器提供的兼容版本。也可在 [QGIS 官方插件页面](https://plugins.qgis.org/plugins/cad_to_gis_layout_maps/) 下载对应的 ZIP，选择「从 ZIP 安装」。
+- **从插件管理器安装**　打开「插件 → 管理并安装插件 → 全部」，搜索 `CAD to GIS Layout Maps`，安装已发布的兼容版本。后续可在「可升级」中更新。
+- **从 ZIP 安装**　已有插件安装包时，打开「插件 → 管理并安装插件 → 从 ZIP 安装」，选择 `cad_to_gis_layout_maps.1.0.24.zip`。也可以[从源码打包](#从源码打包)。
 
-安装并启用后，在「处理工具箱 → CAD 转 GIS 布点图」打开 01～04 四个工具。旧插件包 `budiantu_tools` 用户可先在插件管理器中卸载旧包，再安装 `cad_to_gis_layout_maps`。如有 QGIS 模型引用手动添加的旧脚本，请保留对应脚本文件。
+启用插件后，打开 **处理工具箱 → CAD 转 GIS 布点图**，即可看到 01～04 四个工具。
+
+<details>
+<summary>从旧版 budiantu_tools 迁移</summary>
+
+先在插件管理器中卸载 `budiantu_tools`，再安装 `cad_to_gis_layout_maps`。如果已有 QGIS 模型引用手动添加的脚本，请保留这些脚本文件。
+
+</details>
 
 ## 从 DXF 到平台布点图
 
-新图先用 01 拆层。需要补属性时用 02，需要调整线面样式时用 03。已有工作图层的属性和样式确认后，可直接用 04 导出。
+新图从 01 开始。已有工作图层时，按需使用 02 或 03。属性和样式都已确认的图层可直接用 04 导出。
 
-| 步骤 | 做什么 | 核对什么 |
+| 工具 | 操作 | 结果 |
 | --- | --- | --- |
-| **01 DXF 拆分与字段重组** | 读取 DXF 或 QGIS 中已加载的点、线、面图层，按 CAD 图层名生成工作图层。 | 图层名称、几何类型和环号点的分段编号。 |
-| **02 图层字段内容填充** | 可先导出属性表到 Excel，再把表头和待填内容粘回工具，按 `FID` 等编号匹配要素。 | 环号、上行或下行等位置属性，核对后保存图层编辑。 |
-| **03 图层要素样式配置** | 在地图上定位要素，逐条设置线或区块的颜色和备注。有对应字段时可调整线宽或面填充不透明度。 | 应用样式后在地图查看效果，核对后保存图层编辑。 |
-| **04 成果导出为 JSON** | 选中需要发布的图层，逐层导出 JSON，在云图平台「布点图」页上传。 | 同一模块兼有线和面时，线的文件名加 `Outline`。工具会检查图层坐标系及同环号、同位置的坐标冲突。上传后抽查点位和施工范围。 |
+| 01 DXF 拆分与字段重组 | 选择按业务分层的 DXF，或选取已加载的点、线、面图层。 | 生成可编辑的 `.geojson` 工作图层，自动加载到 QGIS。 |
+| 02 图层字段内容填充 | 导出 Excel 底稿，填好后连同表头一起粘贴，按 `FID` 等编号匹配。 | 在属性表中核对环号、位置等字段，确认后保存图层编辑。 |
+| 03 图层要素样式配置 | 点击编号在地图上定位要素，逐条设置颜色、备注，有相应字段时可调整线宽和面填充不透明度。 | 在地图上预览样式，确认后保存图层编辑。 |
+| 04 成果导出为 JSON | 勾选要上传的图层，指定输出文件夹，点击「导出 JSON」。 | 点击「打开成果目录」，即可查看各图层的 `.json` 文件。 |
 
-- **坐标系。** 导出前让图层和 QGIS 工程使用项目确认、平台接受的同一米制平面坐标系。工具 01 的「源坐标系」为原坐标写入定义，坐标转换应在拆层前完成。
-- **测点匹配。** `RingNumber` 和 `Location` 分别填写与平台一致的环号和位置。Excel 的环号列用文本格式保留 `0018` 之类的前导零。按连续 `FID` 批量粘贴前，先核对每段的首末点和编号方向。
-- **回填表头。** 在 02 的「字段设置」中可指定匹配编号和填写字段。粘贴框会显示所选表头，导出的 Excel 底稿也采用这些列。按连续 FID 粘贴时，底稿按本次区段的 FID 排序，只列填写字段。
+**哪些文件要上传？** 以环号点、轨道线和基坑面为例，保留 01 生成的 `.geojson` 供后续编辑，将 04 导出的 `RingNumber.json`、`Rail.json` 和 `Pit.json` 上传到云图平台「布点图」页。上传后抽查点位和施工范围。
+
+## 导出前核对
+
+- **坐标系**　图层和 QGIS 工程应使用项目确认、平台接受的同一米制平面坐标系。01 的「源坐标系」只写入坐标系定义。需要转换坐标时，请在拆层前完成，并用已知点核对。
+- **点序**　用 02 按连续 FID 粘贴前，先核对每段的首点、中间点、末点和编号方向。多区段图层每次粘贴一段。点序不确定时，按清单中的唯一编号匹配。
+- **环号与位置**　Excel 中将 `RingNumber` 列设为文本，保留 `0018` 等前导零。上、下行都有 `0018` 时，用 `Location` 区分。若同一环号和位置对应不同坐标，04 会暂停导出并指出冲突要素。
+- **线面同名**　同一模块同时有线和面时，线文件名会加上 `Outline`。例如车站面导出为 `Station.json`，车站线导出为 `StationOutline.json`。
+
+字段对照表、Excel 回填示例、工具截图和平台预览步骤见[《制作说明》](制作说明.md)。
 
 ## 从源码打包
 
-在仓库根目录运行以下命令。生成的 `dist/cad_to_gis_layout_maps.<版本>.zip` 可通过 QGIS 的「从 ZIP 安装」加载。版本及兼容范围见 [插件元数据](packaging/plugin/metadata.txt)。
+下载并解压仓库源码后，在项目根目录运行以下命令。
 
 ```sh
 python3 packaging/build_plugin.py
 ```
 
-发布新版时，先更新插件元数据中的版本号和变更记录，验证安装包后上传到 QGIS 插件仓库。[QGIS 插件审核流程](https://plugins.qgis.org/docs/approval)
+生成的 `dist/cad_to_gis_layout_maps.1.0.24.zip` 可直接用于「从 ZIP 安装」。版本号、兼容范围和更新记录见[插件元数据](packaging/plugin/metadata.txt)。
+
+发布新版时，先更新版本号和变更记录，验证安装包后再提交到 QGIS 插件仓库。[QGIS 插件审核流程](https://plugins.qgis.org/docs/approval)
 
 ## 反馈与许可证
 
-反馈问题时请附上 QGIS 版本、操作系统、工具编号和完整报错。维护邮箱为 `rzmjry@gmail.com`。[GitHub Issues](https://github.com/rfhjjq/cad-to-gis-layout-maps/issues)
+请通过 [GitHub Issues](https://github.com/rfhjjq/cad-to-gis-layout-maps/issues) 或 `rfhjjq@gmail.com` 反馈问题，并附上 QGIS 版本、操作系统、工具编号和完整报错。
 
-本项目采用 GPL-2.0-or-later 许可证。[许可证全文](LICENSE)
+本项目采用 [GPL-2.0-or-later 许可证](LICENSE)。
 
 ## English summary
 
-**CAD to GIS Layout Maps** is a QGIS plugin for preparing rail construction monitoring maps for the Yuntu platform. It splits DXF drawings into editable GeoJSON layers, fills attributes from Excel, styles individual features, and exports one upload-ready JSON file per layer. After installation, open **Processing Toolbox → CAD 转 GIS 布点图** to use the four tools.
+**CAD to GIS Layout Maps** provides four QGIS processing tools for the Yuntu platform. Split DXF drawings into editable GeoJSON layers, fill attributes from Excel, style individual features, and export one JSON file per layer.
+
+In QGIS 4.4.x, open **Plugins → Manage and Install Plugins**, search for `CAD to GIS Layout Maps`, and install the compatible release. The four tools appear under **Processing Toolbox → CAD 转 GIS 布点图**.
